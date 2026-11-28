@@ -1,0 +1,20 @@
+# The NAS catalog (catalog.py): a small read-only web server for its pages.
+# Container Manager > Project > Create, with this file. Then open http://<your NAS>:8095
+# Replace the two values in angle brackets:
+#   <user id>:<group id>  your DSM user's ids, e.g. 1026:100. Find them with a one-off
+#                         task (Task Scheduler, user root, Enabled unticked, Settings: save
+#                         output results), command: id <your user>. The result shows uid and gid.
+#   <admin>               your DSM user name (the catalog is in Catalog in your home folder)
+services:
+  catalog:
+    image: nginxinc/nginx-unprivileged:alpine
+    container_name: nas-catalog
+    user: "<user id>:<group id>"
+    ports:
+      - "8095:8080"
+    volumes:
+      - /volume1/homes/<admin>/Catalog:/usr/share/nginx/html:ro
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    restart: unless-stopped

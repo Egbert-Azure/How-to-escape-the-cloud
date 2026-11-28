@@ -1,0 +1,261 @@
+# Settings for all photo and video scripts in this folder.
+# Copy this file to photocleanup.conf, next to the scripts, and change what you need.
+# A setting you leave out uses the script's default. Lines starting with # are notes.
+# Paths without a leading / are inside the user's home folder (Photos is home/Photos).
+# A second user gets a settings file of their own, e.g. photocleanup-alice.conf
+# (the sections for two users are at the end).
+
+[general]
+# Folders to sort out completely: duplicates go, better copies replace the copy
+# in your folder, everything else moves into dated folders, and the folder
+# itself goes once it is empty. A plain name is searched in Photos, then in the
+# home folder (e.g. an old OneDrive camera roll unpacked next to Photos).
+sort_folders = Camera imports
+
+# Videos from those folders go into the Videos folder:
+# Videos/<same event name as the photos>/RAW/<YYYY-MM-DD>/, named by recording
+# date and time. no = next to the photos.
+videos_split = yes
+
+# Folders where only duplicates are removed (the phone backup of the
+# Synology Photos app). Nothing else is touched.
+backup_folders = MobileBackup
+
+# An old phone's backup, sorted out once like a sort folder: camera photos and
+# collages go into the event folders, videos into Videos, the rest to the
+# holding folder. Path inside Photos. Empty = none.
+phone_folders =
+# Only photos and videos in subfolders of these names are sorted from an old phone.
+phone_sort = Camera, Collage
+
+# A photo in a sort or phone folder that is in an album and has a copy in your
+# folders: move = into its event folder like a new photo, so the album keeps it;
+# review = list it and leave it.
+album_copies = review
+
+# Folders where nothing is ever changed, also not by 'discard'.
+keep_as_is =
+
+# File names that are junk: 'discard' moves them out of Photos into the
+# holding folder (e.g. WhatsApp images: IMG-*-WA*.*, VID-*-WA*.*). Empty = none.
+discard =
+
+# Also compared (a photo found here counts as "already there"), but nothing is
+# ever moved into these: the Shared Space and the Videos folder.
+compare_also = /volume1/photo, Videos
+
+# Report, plan, undo journal and the holding folder (home/PhotoCleanup, outside
+# Photos, so Synology Photos doesn't show it).
+work_folder = PhotoCleanup
+
+# New folders: photos on consecutive days share one folder; a gap of more than
+# this many days without photos starts a new folder.
+new_folder_gap_days = 1
+
+# An existing folder named "YYYY-MM ..." or "YYYY-MM-DD ..." takes photos dated
+# within the first-to-last dates of its own photos. Folders whose photos span
+# more days than this are never filled automatically.
+max_event_days = 45
+
+# A larger original whose copy in your folder is edited, cropped or in another
+# format: review = list it; add = put it into that folder next to your copy.
+keep_originals = review
+
+# Another version of a photo in your folder (an edit made on the phone, a
+# re-saved copy): review = list it; holding = yours stays, this one goes to
+# PhotoCleanup/holding/<run>/versions/.
+same_moment = review
+
+# Home: photos within home_radius_km of this point count as "around home",
+# farther away as a trip. Use your town's centre, not your address. Leave home
+# empty to treat every day like a trip.
+home = 39.80, -89.64
+home_name = Springfield
+home_radius_km = 30
+
+# Around home: month = one folder per month ("2018-03 Springfield");
+# day = one folder per day, like trips.
+home_folders = month
+
+# Trip days within this many days of an existing trip folder go into it (0 = never).
+join_trip_days = 2
+
+# Scans: a file name with a title and an older year ("Lake Garda 1994 10.jpg")
+# decides the folder: your folder with that title, else a new "1994 Lake Garda".
+scan_titles = yes
+
+# Place names for new folders from GPS, via OpenStreetMap (Nominatim). Rounded
+# coordinates (about 1 km) are sent; no = everything stays on the NAS.
+place_names = yes
+place_language = en
+max_places = 3
+
+# Never remove a photo that is in one of your albums (needs root).
+check_albums = yes
+
+# 'dates' (read-only: photos dated years after their folder's date) looks here.
+date_roots = Photos, /volume1/photo
+
+# Folders with only a year in the name: if some photos there already carry a
+# date in that year, the others get the earliest of those. Otherwise this day
+# (MM-DD), or skip = leave them.
+year_only_date = 07-01
+
+# Most previews in a report.
+report_thumbnails = 1500
+
+[media]
+# Used by mediacheck.py, videotidy.py, mediasort.py and catalog.py.
+videos_folder = Videos
+raw_folder = RAW
+edits_folder = Edits
+stills_folder = Stills
+trailers_folder = Trailers
+premiere_folders = Premiere Projects, Adobe Premiere Projects
+# The film library: your own finished films (shared folders, full paths).
+finals_folders = /volume1/video/Our Films
+# Files a Premiere project uses: follow = moved and renamed like all others
+# (relink them in Premiere afterwards); leave = never touched.
+premiere_files = leave
+# mediasort: a photo in Videos that is larger than its copy in Photos replaces
+# that copy in place (albums keep it): replace, or list = only list it.
+larger_photos = list
+# FFmpeg for the facts about films and for trailer copies: auto = the
+# SynoCommunity package, else DSM's own; or a full path; no = none.
+ffmpeg = auto
+# How the date goes into a trailer's copy in Photos: utc or local. If Synology
+# Photos shows the copies some hours off, switch it.
+trailer_clock = utc
+
+[albums]
+# albumcheck.py, albumtool.py, sharedcheck.py, catalog.py.
+# Who else sees your albums (DSM user names, comma-separated).
+shared_with = alice
+# An album with at least this share (%) of a folder's photos counts as made
+# from that folder; it should then hold all of them.
+whole_folder = 80
+# Links in the reports that open Synology Photos.
+photos_link = http://192.168.1.10:5000/photo
+keep_snapshots = 20
+# albumtool: new albums are shared with shared_with as view or download.
+share_role = view
+# Albums albumtool's sync leaves alone (names, comma-separated).
+sync_skip =
+# Albums that should hold their whole folder although they hold only part of it now.
+whole_albums =
+
+[collections]
+# albumtool.py: one album per line that brings folders together.
+# album name = title in the folder names: every top-level folder whose name
+# contains these words (also future ones). {years} becomes the folders' years.
+# After ';': +folder adds a folder, -folder leaves one out,
+#            near: folder adds only the photos of that folder taken at the
+#            collection's place (GPS within 2 km).
+# {years} Lake Cabin = Lake Cabin; +2024-07 Summer Week; near: 2023-05 Road Trip
+
+[shared]
+# sharedcheck.py: a Shared Space folder and its twin in your Photos become one.
+# Shared Space folders left alone, e.g. one shared by link with friends:
+keep =
+# Give the Shared Space folder your date first ("Lake Trip 2018" -> "2018-07 Lake Trip").
+rename = yes
+# How long apply waits for Synology Photos to index moved photos (minutes).
+wait_minutes = 10
+
+[dedupe]
+# dedupe.py: event folders dated before this year are scans and left out completely.
+scans_before = 2002
+# More folders to leave alone (names, comma-separated).
+skip =
+
+[catalog]
+# catalog.py: the local catalog (see docker-compose.yml to serve it).
+folder = Catalog
+cookbook = Cookbook
+thumbs_per_event = 4
+nas_address = 192.168.1.10
+dsm_port = 5000
+plex_port = 32400
+phone_recent_days = 60
+copy_reports = yes
+
+[sanityfix]
+# The day you moved to where you live now: photos taken at home count for
+# home months from then on. Empty = always.
+home_since =
+
+[pairs]
+# mediasort.py: a Photos folder and a video event that belong together but
+# don't pair by name or dates. Photos name = Videos name.
+# 2019-05 Road Trip = 2019-05 Roadtrip West
+
+[names]
+# mediasort.py: a video event gets this name: typos and dates, and events the
+# script can't pair with their Photos folder. Video event = new name.
+# 2016-07 = 2016-07 Springfield
+
+[films]
+# mediacheck.py and mediasort.py: a folder in the film library = the video event
+# it belongs to, for films whose names don't pair by themselves.
+# 2012 - Summer Film = 2012-07 Lake Trip
+
+[trailers]
+# mediasort.py and mediacheck.py: exactly these files are trailers. Each gets a
+# copy in its event's Photos folder (Synology Photos shows only Photos).
+# copy = the copy is made from this file; move = the trailer is only in the
+# Videos folder: it moves into the film library first. ", start" after copy or
+# move: dated at the event's beginning instead of its end.
+# Videos/2019-05 Road Trip/Trailers/Road Trip Trailer.mp4 = move
+# Our Films/2012 - Summer Film/Trailer Summer 2012.mp4 = copy
+
+[into]
+# photocleanup.py: a new folder the scan would make = your existing folder the
+# photos go into instead.
+# 2018-07-16 Clark County = 2018-07 Summer at the Lake
+
+[dates]
+# photocleanup.py: exact dates for folders whose name doesn't say it, or skip.
+# The folder name must match exactly. YYYY-MM-DD, YYYY-MM or skip.
+# 1969-04 Easter Holiday = 1969-04-06
+# 1980 First Years = skip
+
+# --------------------------------------------------------------------------
+# Two users: these sections go into the settings file of the user the script
+# runs for (--user), e.g. photocleanup-alice.conf next to the scripts.
+
+# [crosscheck]
+# # crosscheck.py: alice's camera photos in bob's folders
+# other = bob
+# camera = olympus
+# names = P[1-9A-C]??????.jpg
+
+# [handover]
+# # handover.py: one camera's photos from bob's folders to alice's
+# from = bob
+# model = olympus
+# names = P[1-9A-C]??????.jpg
+# skip =
+# # a camera date before this day is the camera's reset date (YYYY-MM-DD)
+# wrong_before = 2004-01-01
+# back_before =
+# wait_minutes = 10
+
+# [handover dates]
+# # shift a folder's dates by years, or set its day
+# 2013-10 Cruise/Olympus = +1y
+
+# [redate]
+# 2014-10 Cruise = -1y -> 2013-10 Cruise
+
+# [join]
+# # joinfolders.py: alice's folders into bob's
+# to = bob
+
+# [join folders]
+# 2013-07 Road Trip = 2013-07 Road Trip
+
+# [phoneswap]
+# # phoneswap.py: whose albums these are, and the phone backup inside alice's Photos
+# owner = bob
+# phone = MobileBackup
+# wait_minutes = 10
