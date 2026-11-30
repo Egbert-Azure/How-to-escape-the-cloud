@@ -1,6 +1,6 @@
 # German live TV in Jellyfin
 
-Eight German channels, live, in Jellyfin's **Live TV**, with a program guide. The streams are the broadcasters' own free ones; no subscription, no tuner hardware. All eight play outside Germany (tested from the US, November 2026). Recording stays with YouTV, see [`tv/`](../tv/).
+Eight German channels, live, in Jellyfin's **Live TV**, with a program guide, and you can record from the guide. The streams are the broadcasters' own free ones; no subscription, no tuner hardware. All eight play outside Germany (tested from the US, November 2026). For channels not in the list, record with YouTV, see [`tv/`](../tv/).
 
 Author: Egbert H. Schroeer · License: MIT · deutsch.m3u 1.3
 
@@ -12,6 +12,7 @@ Author: Egbert H. Schroeer · License: MIT · deutsch.m3u 1.3
 4. **Dashboard → Live TV → Refresh Guide Data.**
 5. **Dashboard → Users →** each user → **Allow Live TV access**.
 6. **Watch:** home page → **Live TV** → Channels or Guide. Works in the Jellyfin apps on TVs too.
+7. **Record:** in the **Guide**, click the program → **Record**.
 
 ## The channels
 
@@ -26,7 +27,7 @@ Author: Egbert H. Schroeer · License: MIT · deutsch.m3u 1.3
 | 7 | BR Fernsehen | `BR.de` | iptv-org |
 | 8 | ARD-alpha | `ARD.alpha.de` | iptv-org |
 
-Programs the broadcaster has no rights for abroad (films, sport) can show a notice instead of the show.
+A program the broadcaster has no rights for abroad can show a notice instead of the show. Sport does come through: a biathlon race recorded from the guide in November 2026 played in full.
 
 ## Not in the list, and why
 
@@ -34,7 +35,7 @@ Programs the broadcaster has no rights for abroad (films, sport) can show a noti
 - **Das Erste:** plays without sound. Its sound is a separate stream, and Jellyfin can't join picture and sound from two streams.
 - **Euronews:** a YouTube stream; Jellyfin can't play it.
 - **DW in German:** no 24/7 German channel since January 2024.
-- **Sport on ARD/ZDF:** blocked outside Germany. Instead: a YouTV recording (you can watch while it records), or Eurovision Sport (free, English). A VPN to Germany belongs on the computer you watch on, never on the NAS: all NAS traffic would go through Germany, mail included.
+- **Sport on ZDF or Das Erste:** those channels aren't in the list. Record with YouTV (you can watch while it records), or watch Eurovision Sport (free, English). A VPN to Germany belongs on the computer you watch on, never on the NAS: all NAS traffic would go through Germany, mail included.
 
 ## Where the links come from
 
