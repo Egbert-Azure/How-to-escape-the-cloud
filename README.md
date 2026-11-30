@@ -11,6 +11,7 @@ The scripts and Task Scheduler tasks from the book *Unshittification – how to 
 | Step 8 | [`contacts/`](contacts/) | Merges duplicate contacts in a vCard export before the import |
 | Step 9 | [`passwords/`](passwords/) | Combines password exports into one Bitwarden import file |
 | Step 10 | [`tv/`](tv/) | FileBot for TV recordings, a daily check, and a cleanup of empty series folders |
+| Step 10 | [`Jellyfin-LiveTV/`](Jellyfin-LiveTV/) | German live TV in Jellyfin: the channel list and how to set it up |
 
 Each folder's README says what the scripts do, which tasks to create, and the full commands.
 

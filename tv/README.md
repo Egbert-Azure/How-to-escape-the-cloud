@@ -2,6 +2,8 @@
 
 Recordings from YouTV land in the shared folder `video/YouTV`. FileBot sorts episodes into `video/Media/TV Shows` and names films `Title (Year)`. A daily check emails you what FileBot couldn't name, and a cleanup removes series folders left empty after you deleted the watched episodes. Plex or Jellyfin show `Media/TV Shows` (shows) and `YouTV` (movies).
 
+Live German TV in Jellyfin, with a channel list and program guide: [`Jellyfin-LiveTV/`](../Jellyfin-LiveTV/).
+
 Author: Egbert H. Schroeer · License: MIT · tvshows-empty.sh 1.0.1
 
 ## Install FileBot
