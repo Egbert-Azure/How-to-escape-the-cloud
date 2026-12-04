@@ -1,0 +1,34 @@
+# cwa 1.0.1 - Egbert H. Schroeer
+# Calibre-Web Automated: Calibre-Web plus Calibre's tools (import, convert, covers, metadata).
+# Can replace a Calibre-Web container and a Calibre desktop container.
+#   Web page: http://<your NAS>:8213
+#
+# Before you start: File Station -> docker: create cwa, and in it
+#   library  a COPY of your Calibre library (the folder with metadata.db). Test on the copy.
+#   config   empty, or a copy of your Calibre-Web config folder (users and settings)
+#   ingest   empty. Every file dropped in here is imported into the library and then DELETED.
+#            Only drop copies in there.
+#
+# Replace the values in angle brackets:
+#   <user id> <group id>  your DSM user's ids, e.g. 1026 and 100. Find them with a one-off task
+#                         (user root, Settings: save output results), command: id <your user>
+#   <time zone>           e.g. America/Chicago
+#
+# Container Manager -> Project -> Create: name cwa, path /docker/cwa, paste this file.
+
+services:
+  calibre-web-automated:
+    image: crocodilestick/calibre-web-automated:latest
+    container_name: calibre-web-automated
+    environment:
+      - PUID=<user id>
+      - PGID=<group id>
+      - TZ=<time zone>
+      - NETWORK_SHARE_MODE=false
+    volumes:
+      - /volume1/docker/cwa/config:/config
+      - /volume1/docker/cwa/ingest:/cwa-book-ingest:rw
+      - /volume1/docker/cwa/library:/calibre-library:rw
+    ports:
+      - "8213:8083"
+    restart: unless-stopped

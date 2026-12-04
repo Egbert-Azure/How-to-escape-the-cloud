@@ -1,0 +1,9 @@
+# Start page - settings
+title: NAS
+theme: light
+color: neutral
+headerStyle: clean
+statusStyle: dot
+useEqualHeights: true
+hideVersion: true
+disableUpdateCheck: true

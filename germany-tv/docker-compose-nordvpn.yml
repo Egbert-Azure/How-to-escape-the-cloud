@@ -1,0 +1,106 @@
+# germany-tv 1.2.1 - Egbert H. Schroeer
+# German TV through NordVPN in Germany, for this project only.
+# The NAS itself, mail and Tailscale stay on your own connection.
+#   Threadfin (live channels for Jellyfin): http://<your NAS>:34400/web
+#   MeTube (download page for Mediathek links): http://<your NAS>:8099
+#
+# Before you start:
+#   File Station -> docker: create germany-tv, and in it the folders
+#     gluetun, threadfin, threadfin-tmp, metube, metube-temp.
+#   /dev/net/tun must exist: the "Tailscale outbound" boot-up task (tailscale/ folder)
+#     loads the NAS's tunnel driver.
+#   NordVPN login: Nord Account -> NordVPN -> Advanced settings -> Set up NordVPN manually
+#     -> enter the code from the email -> Service credentials (Username, Password).
+#     These are not your Nord Account email and password.
+#
+# Replace the values in angle brackets:
+#   <VPN username> <VPN password>  the NordVPN login above, no quotes, no spaces
+#   <user id> <group id>  your DSM user, and a group with Read/Write on video/YouTV and Read
+#                         on video/LiveTV (e.g. a group video). Find the ids with a one-off task
+#                         (user root, Settings: save output results), command: id <your user>
+#   <time zone>           e.g. America/Chicago
+#
+# Container Manager -> Project -> Create: name germany-tv, path /docker/germany-tv, paste this file.
+# Check: Container -> gluetun -> Log shows "Public IP address is ... (Germany ...)".
+#
+# Threadfin (http://<your NAS>:34400/web), in this order:
+#   Settings: EPG Source XEPG; HTTP Threadfin Domain = your NAS's address;
+#     FFmpeg Options: -hide_banner -loglevel error -i [URL] -c copy -f mpegts pipe:1
+#   XMLTV: the guide first (e.g. epgshare01 DE1), then the playlist, so Threadfin maps the channels.
+#   Playlist: M3U from /livetv, Buffer FFmpeg. Without a buffer Threadfin only passes the link on,
+#     and Jellyfin fetches the stream with your own address, not through the VPN.
+# Jellyfin -> Dashboard -> Live TV:
+#   Tuner Devices: M3U Tuner, http://<your NAS>:34400/m3u/threadfin.m3u
+#   TV Guide Data Providers: XMLTV, http://<your NAS>:34400/xmltv/threadfin.xml
+#
+# After Gluetun is updated or restarted: Project -> Stop -> Start. Threadfin and MeTube use
+# Gluetun's connection and keep hanging on to the old one.
+# If the VPN drops, Gluetun's firewall blocks the project; nothing falls back to your own connection.
+#
+# The same as docker-compose.yml (ExpressVPN), apart from VPN_SERVICE_PROVIDER and the login.
+# NordVPN also works with WireGuard (VPN_TYPE=wireguard, WIREGUARD_PRIVATE_KEY): see Gluetun's
+# NordVPN page, github.com/qdm12/gluetun-wiki (setup -> providers -> nordvpn).
+
+services:
+  gluetun:
+    image: qmcgaw/gluetun:latest
+    container_name: gluetun
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - VPN_SERVICE_PROVIDER=nordvpn
+      - VPN_TYPE=openvpn
+      - OPENVPN_USER=<VPN username>
+      - OPENVPN_PASSWORD=<VPN password>
+      - SERVER_COUNTRIES=Germany
+      - TZ=<time zone>
+    volumes:
+      - /volume1/docker/germany-tv/gluetun:/gluetun
+    ports:
+      - "34400:34400"   # Threadfin
+      - "8099:8081"     # MeTube
+    healthcheck:
+      test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      start_period: 3m  # time to connect; a dead VPN server on the first try needs a second one
+      retries: 3
+    restart: unless-stopped
+
+  threadfin:
+    image: fyb3roptik/threadfin:latest
+    container_name: threadfin
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - PUID=<user id>
+      - PGID=<group id>
+      - TZ=<time zone>
+    volumes:
+      - /volume1/docker/germany-tv/threadfin:/home/threadfin/conf
+      - /volume1/docker/germany-tv/threadfin-tmp:/tmp/threadfin
+      - /volume1/video/LiveTV:/livetv:ro
+    restart: unless-stopped
+
+  metube:
+    image: ghcr.io/alexta69/metube:latest
+    container_name: metube
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+    environment:
+      - UID=<user id>
+      - GID=<group id>
+      - STATE_DIR=/state
+      - TEMP_DIR=/temp
+      - TZ=<time zone>
+    volumes:
+      - /volume1/video/YouTV:/downloads
+      - /volume1/docker/germany-tv/metube:/state
+      - /volume1/docker/germany-tv/metube-temp:/temp
+    restart: unless-stopped

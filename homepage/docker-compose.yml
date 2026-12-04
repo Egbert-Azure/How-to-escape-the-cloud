@@ -1,0 +1,31 @@
+# homepage 1.0.1 - Egbert H. Schroeer
+# Start page with all NAS links: http://nas.local:8093
+# The links and the look live in docker/homepage/config (the config folder next to this file):
+#   services.yaml (links), settings.yaml, widgets.yaml, bookmarks.yaml, custom.css (Bauhaus look)
+# Change a link: edit services.yaml in that folder, reload the page.
+#
+# Before you start: File Station -> docker: create homepage/config and put the files from config/ there.
+#
+# Replace:
+#   HOMEPAGE_ALLOWED_HOSTS  every address you open the page with, as name:port, comma-separated:
+#                           here the NAS's name (nas.local), its home address and its Tailscale address
+#   <user id> <group id>    your DSM user's ids, e.g. 1026 and 100. Find them with a one-off task
+#                           (user root, Settings: save output results), command: id <your user>
+#   <time zone>             e.g. America/Chicago
+#
+# Container Manager -> Project -> Create: name homepage, path /docker/homepage, paste this file.
+
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=nas.local:8093,192.168.1.10:8093,100.64.0.10:8093
+      - PUID=<user id>
+      - PGID=<group id>
+      - TZ=<time zone>
+    volumes:
+      - /volume1/docker/homepage/config:/app/config
+    ports:
+      - "8093:3000"
+    restart: unless-stopped

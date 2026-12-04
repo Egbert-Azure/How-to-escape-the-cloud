@@ -1,0 +1,4 @@
+# The header line at the top: your NAS's name
+- greeting:
+    text_size: 2xl
+    text: NAS

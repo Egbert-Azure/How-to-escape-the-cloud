@@ -1,0 +1,43 @@
+#EXTM3U
+# German live TV for Jellyfin through germany-tv (Threadfin + a VPN in Germany). Egbert H. Schroeer, v4.0.1
+# Germany versions only (full program, with the regional news). Free numbers: 4, 10, 21.
+# Links: kodinerds-iptv. Guide: epgshare01 DE1 (tvg-id = its channel id).
+# Every tvg-id only once: Threadfin matches channels by tvg-id. DE1 has one guide for WDR and one for SWR/SR, so one WDR and SR only.
+#EXTINF:-1 tvg-id="tagesschau24.de" tvg-chno="1" group-title="Deutsch",tagesschau24
+https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8
+#EXTINF:-1 tvg-id="WELT.de" tvg-chno="2" group-title="Deutsch",WELT
+https://welt.personalstream.tv/v1/master.m3u8
+#EXTINF:-1 tvg-id="WDR.de" tvg-chno="3" group-title="Deutsch",WDR (Lokalzeit Münsterland)
+https://wdr-live.ard-mcdn.de/wdr/muensterland/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="NDR.de" tvg-chno="5" group-title="Deutsch",NDR Niedersachsen
+https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_nds/master.m3u8
+#EXTINF:-1 tvg-id="HR.de" tvg-chno="6" group-title="Deutsch",hr-fernsehen
+https://hrhlsde.akamaized.net/hls/live/2024526/hrhlsde/master.m3u8
+#EXTINF:-1 tvg-id="BR.de" tvg-chno="7" group-title="Deutsch",BR Fernsehen
+https://mcdn.br.de/br/fs/bfs_sued/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="ARD.alpha.de" tvg-chno="8" group-title="Deutsch",ARD-alpha
+https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="ONE.de" tvg-chno="9" group-title="Deutsch",one
+https://mcdn-one.ard.de/ardone/hls/master.m3u8
+#EXTINF:-1 tvg-id="Das.Erste.de" tvg-chno="11" group-title="Deutsch",Das Erste
+https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8
+#EXTINF:-1 tvg-id="ZDF.de" tvg-chno="12" group-title="Deutsch",ZDF
+https://zdf-hls-15.akamaized.net/hls/live/2016498/de/veryhigh/master.m3u8
+#EXTINF:-1 tvg-id="3sat.de" tvg-chno="13" group-title="Deutsch",3sat
+https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/veryhigh/master.m3u8
+#EXTINF:-1 tvg-id="ZDFneo.de" tvg-chno="14" group-title="Deutsch",ZDFneo
+https://zdf-hls-16.akamaized.net/hls/live/2016499/de/veryhigh/master.m3u8
+#EXTINF:-1 tvg-id="ZDFinfo.de" tvg-chno="15" group-title="Deutsch",ZDFinfo
+https://zdf-hls-17.akamaized.net/hls/live/2016500/de/veryhigh/master.m3u8
+#EXTINF:-1 tvg-id="PHOENIX.de" tvg-chno="16" group-title="Deutsch",phoenix
+https://zdf-hls-19.akamaized.net/hls/live/2016502/de/veryhigh/master.m3u8
+#EXTINF:-1 tvg-id="KIKA.de" tvg-chno="17" group-title="Deutsch",KiKA
+https://kikageohls.akamaized.net/hls/live/2022693/livetvkika_de/master.m3u8
+#EXTINF:-1 tvg-id="ARTE.de" tvg-chno="18" group-title="Deutsch",arte
+https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/master.m3u8
+#EXTINF:-1 tvg-id="MDR.de" tvg-chno="19" group-title="Deutsch",MDR Sachsen
+https://mdrtvsnhls.akamaized.net/hls/live/2016928/mdrtvsn/master.m3u8
+#EXTINF:-1 tvg-id="RBB.de" tvg-chno="20" group-title="Deutsch",rbb Berlin
+https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/master.m3u8
+#EXTINF:-1 tvg-id="SWR/SR.de" tvg-chno="22" group-title="Deutsch",SR Fernsehen
+https://srfs.akamaized.net/hls/live/689649/srfsgeo/index.m3u8

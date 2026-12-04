@@ -1,0 +1,94 @@
+/* Start page look for Homepage, 1.4.1 - Egbert H. Schroeer
+   Cream paper, sand boxes, thin rules, small rounded corners, no shadows.
+   Bauhaus touch: red circle, blue square, yellow triangle; one primary colour per group:
+   red = NAS, blue = TV, yellow = Books and catalog. */
+
+:root {
+  --paper:   #f7f1e6;  /* cream */
+  --surface: #efe2cc;  /* sand, for quiet fills */
+  --surface-hover: #e6d4b5;
+  --ink:     #1f2328;
+  --muted:   #5b5245;
+  --rule:    #d8c7ac;
+  --accent:  #8a3f12;  /* walnut-rust */
+  --bh-red:    #d62828;
+  --bh-blue:   #1f4e9c;
+  --bh-yellow: #f2b705;
+}
+
+/* Paper and type (Futura on the Mac, Helvetica/Arial elsewhere) */
+html, body, #page_wrapper, #inner_wrapper {
+  background: var(--paper) !important;
+}
+#page_wrapper, #page_wrapper * {
+  font-family: Futura, "Futura PT", "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+}
+
+/* Header: red circle, blue square, yellow triangle, then the name */
+#information-widgets::before {
+  content: "";
+  flex: 0 0 84px;
+  height: 24px;
+  margin: 0.5rem 1rem 0.5rem 0.25rem;
+  background:
+    radial-gradient(circle at 12px 12px, var(--bh-red) 11.5px, transparent 12px) 0 0 / 24px 24px no-repeat,
+    linear-gradient(var(--bh-blue), var(--bh-blue)) 30px 0 / 24px 24px no-repeat,
+    linear-gradient(to top left, var(--bh-yellow) 50%, transparent 50%) 60px 0 / 24px 24px no-repeat;
+}
+#information-widgets, #information-widgets * {
+  color: var(--ink) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-weight: 700;
+}
+
+/* Group titles: capitals over a bar in the group's colour */
+.service-group-name {
+  color: var(--ink) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700 !important;
+  font-size: 1rem !important;
+  border-bottom: 4px solid var(--ink);
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+#services > .services-group:nth-child(1) .service-group-name { border-color: var(--bh-red); }
+#services > .services-group:nth-child(2) .service-group-name { border-color: var(--bh-blue); }
+#services > .services-group:nth-child(3) .service-group-name { border-color: var(--bh-yellow); }
+
+/* Boxes: sand on cream, small rounded corners, no outline.
+   On hover: a darker sand, the name in walnut-rust, and a thin bar in the group's colour.
+   Bars always visible instead: delete the "#services .service-card" line and ":hover" in the three lines after it. */
+.services-group { padding-right: 1.5rem !important; }
+.service-card {
+  background: var(--surface) !important;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 0.6rem !important;
+  padding: 0.4rem 0.25rem !important;
+  transition: background 0.15s, border-color 0.15s;
+}
+#services .service-card { border-left: 3px solid transparent !important; }
+#services > .services-group:nth-child(1) .service-card:hover { border-left-color: var(--bh-red) !important; }
+#services > .services-group:nth-child(2) .service-card:hover { border-left-color: var(--bh-blue) !important; }
+#services > .services-group:nth-child(3) .service-card:hover { border-left-color: var(--bh-yellow) !important; }
+.service-card:hover { background: var(--surface-hover) !important; }
+.service-title-text { border-radius: 0 !important; }
+
+.service-name {
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
+.service-description {
+  color: var(--muted) !important;
+  font-weight: 400 !important;
+}
+.service-card:hover .service-name { color: var(--accent) !important; }
+
+/* Want the icons in black and white too? Remove the two comment marks below. */
+/* .service-icon img { filter: grayscale(1) contrast(1.1); } */

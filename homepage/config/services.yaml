@@ -1,0 +1,65 @@
+# Start page - the links
+# Replace nas.local with your NAS's name plus .local (Control Panel -> Network -> Server name),
+# 192.168.1.10 with its home address, and the Vaultwarden link with your vault's address.
+# href: what your browser opens. siteMonitor: checked from the NAS for the green dot. It needs the
+# address, since the container can't look up .local names.
+
+- NAS:
+    - DSM:
+        icon: synology-dsm.svg
+        href: https://nas.local
+        description: The NAS
+    - Synology Photos:
+        icon: synology-photos.png
+        href: https://nas.local/photo/#/album
+        description: Photos and albums
+    - Synology Drive:
+        icon: synology-drive.png
+        href: https://nas.local/drive/#MyDrive
+        description: Files
+    - Contacts:
+        icon: synology-contacts.png
+        href: https://nas.local/contacts/
+        description: Synology Contacts
+    - MailPlus:
+        icon: synology-mail-plus.png
+        href: https://nas.local/mail/#inbox
+        description: Family mail
+    - Vaultwarden:
+        icon: vaultwarden.svg
+        href: https://<nas>.<tailnet>.ts.net/#/login
+        description: Passwords (Tailscale on)
+
+- TV:
+    - Jellyfin:
+        icon: jellyfin.svg
+        href: http://nas.local:8096/web/#/home
+        siteMonitor: http://192.168.1.10:8096
+        description: Films, TV, live TV
+    - Threadfin:
+        icon: threadfin.svg
+        href: http://nas.local:34400/web
+        siteMonitor: http://192.168.1.10:34400/web
+        description: German live channels (germany-tv)
+    - MeTube:
+        icon: metube.svg
+        href: http://nas.local:8099
+        siteMonitor: http://192.168.1.10:8099
+        description: Mediathek downloads (germany-tv)
+    - FileBot:
+        icon: filebot.svg
+        href: http://nas.local:5888
+        siteMonitor: http://192.168.1.10:5888
+        description: Sorts TV recordings
+
+- Books and catalog:
+    - Calibre-Web Automated:
+        icon: calibre-web.svg
+        href: http://nas.local:8213
+        siteMonitor: http://192.168.1.10:8213
+        description: Ebook library
+    - Catalog:
+        icon: mdi-image-multiple-outline-#111111
+        href: http://nas.local:8095
+        siteMonitor: http://192.168.1.10:8095
+        description: Photo events and cookbook
